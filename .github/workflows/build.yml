@@ -8,6 +8,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -21,8 +23,22 @@ jobs:
       - name: Build with Maven
         run: mvn -B clean package
 
-      - name: Upload plugin jar
+      - name: Upload plugin jar (Actions artifact)
         uses: actions/upload-artifact@v4
         with:
           name: SmpStats-plugin
           path: target/*.jar
+
+      - name: Commit built jar into repo (dist/)
+        run: |
+          mkdir -p dist
+          cp target/*.jar dist/
+          git config user.name "SmpStats CI"
+          git config user.email "ci@users.noreply.github.com"
+          git add dist/
+          if ! git diff --cached --quiet; then
+            git commit -m "CI: update built jar [skip ci]"
+            git push origin HEAD:${{ github.ref_name }}
+          else
+            echo "No changes to the jar, skipping commit"
+          fi
