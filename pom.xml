@@ -13,8 +13,9 @@
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <maven.compiler.source>21</maven.compiler.source>
-        <maven.compiler.target>21</maven.compiler.target>
+        <!-- Minecraft/Paper 26.x braucht Java 25 zum Kompilieren und zum Laufen -->
+        <maven.compiler.source>25</maven.compiler.source>
+        <maven.compiler.target>25</maven.compiler.target>
     </properties>
 
     <repositories>
@@ -26,14 +27,16 @@
 
     <dependencies>
         <!--
-          Zieht automatisch den neuesten 26.3-Build der Paper-API.
-          Falls dein Server eine andere Minecraft-Version fährt, einfach
-          die Versionsnummer hier anpassen (z.B. "[26.2.build,)").
+          Fest angepinnter 26.3-Build der Paper-API (statt eines offenen
+          Versionsbereichs - das war beim Testen sonst sehr langsam und hat
+          teils instabile "-pre-" Builds getroffen). Falls dein Server eine
+          andere Minecraft-Version faehrt, hier die Versionsnummer anpassen,
+          siehe https://repo.papermc.io/repository/maven-public/io/papermc/paper/paper-api/
         -->
         <dependency>
             <groupId>io.papermc.paper</groupId>
             <artifactId>paper-api</artifactId>
-            <version>[26.3.build,)</version>
+            <version>26.3.build.8-alpha</version>
             <scope>provided</scope>
         </dependency>
     </dependencies>
@@ -53,7 +56,7 @@
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.13.0</version>
                 <configuration>
-                    <release>21</release>
+                    <release>25</release>
                 </configuration>
             </plugin>
         </plugins>
