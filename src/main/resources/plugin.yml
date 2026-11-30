@@ -1,0 +1,40 @@
+name: SmpStats
+version: '${project.version}'
+main: de.smp.stats.SmpStatsPlugin
+api-version: '26.3'
+author: Du
+description: Tag/Rank, Kills, Deaths, Geld, Saft, Keyall und Clan Scoreboard-System
+
+# Wichtig: Diese Befehle haben bewusst KEINE "permission:" gesetzt (= jeder darf
+# sie ausfuehren/versuchen). Die eigentliche Zugriffskontrolle passiert NICHT
+# ueber Bukkit-Permissions/OP, sondern einzig darueber, ob der Spieler im
+# Scoreboard-System den Tag "OWNER" hat (siehe OwnerCommand.java). So kann der
+# Owner-Zugriff unabhaengig von Permission-Plugins per /setrank vergeben werden.
+commands:
+  setmoney:
+    description: Setzt das Geld eines Spielers (nur fuer Spieler mit Tag OWNER)
+    usage: /<command> <spieler> <betrag>
+  addmoney:
+    description: Gibt einem Spieler Geld (nur fuer Spieler mit Tag OWNER)
+    usage: /<command> <spieler> <betrag>
+  removemoney:
+    description: Entzieht einem Spieler Geld (nur fuer Spieler mit Tag OWNER)
+    usage: /<command> <spieler> <betrag>
+  setsaft:
+    description: Setzt den Saft eines Spielers (nur fuer Spieler mit Tag OWNER)
+    usage: /<command> <spieler> <betrag>
+  addsaft:
+    description: Gibt einem Spieler Saft (nur fuer Spieler mit Tag OWNER)
+    usage: /<command> <spieler> <betrag>
+  removesaft:
+    description: Entzieht einem Spieler Saft (nur fuer Spieler mit Tag OWNER)
+    usage: /<command> <spieler> <betrag>
+  setrank:
+    description: Setzt den Tag/Rang eines Spielers - OWNER, ADMIN, DEV, FAMOUS, MEDIA, PLAYER (nur fuer Spieler mit Tag OWNER)
+    usage: /<command> <spieler> <rang>
+  setclan:
+    description: Setzt das Clan-Tag eines Spielers - Platzhalter, bis das Clan-System fertig ist (nur fuer Spieler mit Tag OWNER)
+    usage: /<command> <spieler> <tag|clear>
+  smpstats:
+    description: Admin-Befehl fuer SmpStats, aktuell nur reload (nur fuer Spieler mit Tag OWNER)
+    usage: /<command> reload

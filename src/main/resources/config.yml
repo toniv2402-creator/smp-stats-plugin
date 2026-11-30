@@ -1,0 +1,76 @@
+# =========================================================
+#  SmpStats - Konfiguration
+# =========================================================
+
+# Spieler (Name oder UUID), die beim allerersten Join automatisch
+# den Tag OWNER bekommen, falls sie noch keinen Rang haben.
+# Damit kannst du dir selbst Owner-Rechte geben, ohne dass vorher
+# schon jemand /setrank ausfuehren musste. Danach kannst du diese
+# Liste wieder leeren, der Rang bleibt gespeichert.
+bootstrap-owners:
+  - "DeinSpielerName"
+
+# Wie oft (in Minuten) jeder Online-Spieler einen Key bekommt.
+keyall-interval-minutes: 30
+
+# Scoreboard-Titel (oben im Sidebar)
+scoreboard:
+  title: "&6&l⭐ MEIN SMP ⭐"
+  # Wie oft das Scoreboard neu berechnet wird (in Ticks, 20 = 1 Sekunde)
+  update-interval-ticks: 20
+
+# Rang/Tag-Definitionen. Reihenfolge hier = Reihenfolge der Sortierung
+# in Tab-Liste (oben = ranghoechster). "prefix" wird VOR dem Spielernamen
+# in Tab-Liste und Nametag im Spiel angezeigt.
+ranks:
+  OWNER:
+    prefix: "&4&l👑 Owner &r"
+    scoreboard-display: "&4&l👑 Owner"
+  ADMIN:
+    prefix: "&c&l🛡 Admin &r"
+    scoreboard-display: "&c&l🛡 Admin"
+  DEV:
+    prefix: "&5&l⚙ Dev &r"
+    scoreboard-display: "&5&l⚙ Dev"
+  FAMOUS:
+    prefix: "&d&l✨ Famous &r"
+    scoreboard-display: "&d&l✨ Famous"
+  MEDIA:
+    prefix: "&b&l🎥 Media &r"
+    scoreboard-display: "&b&l🎥 Media"
+  PLAYER:
+    prefix: "&7"
+    scoreboard-display: "&7Spieler"
+
+# Format fuer die Geldanzeige UNTER dem Namen im Spiel (nicht in Tab!)
+belowname:
+  money-format: "&a&l💰 %betrag%$"
+
+# Texte fuer die Scoreboard-Zeilen. Platzhalter: %tag%, %kills%, %deaths%,
+# %saft%, %key_timer%, %clan%
+lines:
+  tag: "&f🏷 &7Tag: %tag%"
+  kills: "&f⚔ &7Kills: &a%kills%"
+  deaths: "&f☠ &7Deaths: &c%deaths%"
+  saft: "&f🧃 &7Saft: &b%saft%"
+  key-timer: "&f🔑 &7Naechster Key: &e%key_timer%"
+  clan: "&f🏳 &7Clan: &d%clan%"
+
+no-clan-text: "&7???"
+
+messages:
+  no-permission: "&c&l✖ &cNur Spieler mit dem Owner-Tag duerfen das!"
+  player-not-found: "&c&l✖ &cDieser Spieler ist nicht online."
+  invalid-number: "&c&l✖ &cBitte gib eine gueltige Zahl an."
+  invalid-rank: "&c&l✖ &cUngueltiger Rang. Erlaubt: OWNER, ADMIN, DEV, FAMOUS, MEDIA, PLAYER"
+  money-set: "&a&l✔ &a%spieler% hat jetzt &f%betrag%$&a."
+  money-added: "&a&l✔ &aDu hast &f%spieler% &f%betrag%$&a gegeben."
+  money-removed: "&a&l✔ &aDu hast &f%spieler% &f%betrag%$&a abgezogen."
+  saft-set: "&a&l✔ &a%spieler% hat jetzt &f%betrag% Saft&a."
+  saft-added: "&a&l✔ &aDu hast &f%spieler% &f%betrag% Saft&a gegeben."
+  saft-removed: "&a&l✔ &aDu hast &f%spieler% &f%betrag% Saft&a abgezogen."
+  rank-set: "&a&l✔ &a%spieler% hat jetzt den Tag &f%rang%&a."
+  clan-set: "&a&l✔ &a%spieler% ist jetzt im Clan &f%clan%&a."
+  clan-cleared: "&a&l✔ &a%spieler% hat keinen Clan mehr."
+  keyall-broadcast: "&e&l🔑 &eJeder Online-Spieler hat einen Key erhalten!"
+  reloaded: "&a&l✔ &aconfig.yml wurde neu geladen."
