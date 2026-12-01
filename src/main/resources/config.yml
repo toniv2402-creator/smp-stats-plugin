@@ -38,15 +38,18 @@ scoreboard:
   #   %key_timer%  - Restzeit bis zum naechsten Keyall-Key (mm:ss)
   #   %clan%       - Clan-Tag (oder "???", siehe "no-clan-text")
   #   %playtime%   - Gesamte Spielzeit (Format unten bei "formats.playtime")
+  #   %online%     - Wie viele Spieler gerade online sind
+  #   %max_online% - Maximale Spieleranzahl des Servers (aus der server.properties)
   # ===================================================================
   lines:
-    - "&a&l💲 &f&rGeld: &a%money%$"
-    - "&e&l🥤 &f&rSaft: &e%saft%"
-    - "&6&l🔰 &f&rKills: &6%kills%"
-    - "&c&l💀 &f&rDeaths: &c%deaths%"
-    - "&d&l🏹 &f&rClan: %clan%"
-    - "&b&l🔑 &f&rKey in: &b%key_timer%"
-    - "&2&l⌚ &f&rSpielzeit: &2%playtime%"
+    - "&f&l👥 &f&rOnline: &f%online%"
+    - "&a💲 &f&rGeld: &a%money%$"
+    - "&e🥤 &f&rSaft: &e%saft%"
+    - "&6🔰 &f&rKills: &6%kills%"
+    - "&c💀 &f&rDeaths: &c%deaths%"
+    - "&d🏹 &f&rClan: %clan%"
+    - "&b🔑 &f&rKey in: &b%key_timer%"
+    - "&2⌚ &f&rSpielzeit: &2%playtime%"
 
 # Format fuer die Geldanzeige UNTER dem Namen im Spiel (nicht in Tab!).
 # Das Geld steht zusaetzlich auch im Scoreboard selbst (siehe oben %money%).

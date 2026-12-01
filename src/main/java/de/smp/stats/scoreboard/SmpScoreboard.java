@@ -164,6 +164,8 @@ public class SmpScoreboard {
             line = Text.replace(line, "%key_timer%", formatKeyTimer(stats));
             line = Text.replace(line, "%clan%", clan);
             line = Text.replace(line, "%playtime%", formatPlaytime(stats.getPlaytimeSeconds()));
+            line = Text.replace(line, "%online%", String.valueOf(plugin.getServer().getOnlinePlayers().size()));
+            line = Text.replace(line, "%max_online%", String.valueOf(plugin.getServer().getMaxPlayers()));
             result.add(line);
         }
         return result;
