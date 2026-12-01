@@ -3,6 +3,7 @@ package de.smp.stats.scoreboard;
 import de.smp.stats.SmpStatsPlugin;
 import de.smp.stats.model.PlayerStats;
 import de.smp.stats.model.Rank;
+import de.smp.stats.util.NumberFormatter;
 import de.smp.stats.util.Text;
 import io.papermc.paper.scoreboard.numbers.NumberFormat;
 import net.kyori.adventure.text.Component;
@@ -158,8 +159,8 @@ public class SmpScoreboard {
             line = Text.replace(line, "%tag%", rankDisplay);
             line = Text.replace(line, "%kills%", String.valueOf(stats.getKills()));
             line = Text.replace(line, "%deaths%", String.valueOf(stats.getDeaths()));
-            line = Text.replace(line, "%money%", String.valueOf(stats.getMoney()));
-            line = Text.replace(line, "%saft%", String.valueOf(stats.getSaft()));
+            line = Text.replace(line, "%money%", NumberFormatter.format(stats.getMoney(), plugin.getConfig()));
+            line = Text.replace(line, "%saft%", NumberFormatter.format(stats.getSaft(), plugin.getConfig()));
             line = Text.replace(line, "%key_timer%", formatKeyTimer(stats));
             line = Text.replace(line, "%clan%", clan);
             line = Text.replace(line, "%playtime%", formatPlaytime(stats.getPlaytimeSeconds()));
@@ -195,7 +196,7 @@ public class SmpScoreboard {
             return;
         }
         String format = plugin.getConfig().getString("belowname.money-format", "&a💰 %betrag%$");
-        String text = Text.replace(format, "%betrag%", String.valueOf(stats.getMoney()));
+        String text = Text.replace(format, "%betrag%", NumberFormatter.format(stats.getMoney(), plugin.getConfig()));
 
         Score score = belowName.getScore(stats.getName());
         score.setScore((int) Math.min(Integer.MAX_VALUE, stats.getMoney()));

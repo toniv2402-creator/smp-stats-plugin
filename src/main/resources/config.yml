@@ -18,7 +18,7 @@ keyall-interval-minutes: 30
 
 scoreboard:
   # Titel oben im Scoreboard (rechte Seite vom Bildschirm, vanilla Sidebar-Position)
-  title: "&6&l⭐ &a&lSaft &5&lSMP &6&l⭐"
+  title: ""
   # Wie oft das Scoreboard neu berechnet wird (in Ticks, 20 = 1 Sekunde)
   update-interval-ticks: 20
 
@@ -32,61 +32,67 @@ scoreboard:
   #   %tag%        - der Rang/Tag des Spielers (siehe unten bei "ranks")
   #   %kills%      - Kill-Anzahl
   #   %deaths%     - Death-Anzahl
-  #   %money%      - Geld (wird JETZT ZUSAETZLICH auch hier im Scoreboard
-  #                  angezeigt, nicht mehr nur unter dem Namen)
-  #   %saft%       - Saft-Anzahl
+  #   %money%      - Geld, ab 1000 automatisch gekuerzt (1K, 1.5M, 2B, ...),
+  #                  siehe "formats.number-suffixes" weiter unten
+  #   %saft%       - Saft-Anzahl, genauso gekuerzt wie %money%
   #   %key_timer%  - Restzeit bis zum naechsten Keyall-Key (mm:ss)
   #   %clan%       - Clan-Tag (oder "???", siehe "no-clan-text")
   #   %playtime%   - Gesamte Spielzeit (Format unten bei "formats.playtime")
   # ===================================================================
   lines:
-    - "&f&l🏷 &7&lTag: %tag%"
-    - ""
-    - "&a&l⚔ &f&lKills: &a&l%kills%"
-    - "&c&l☠ &f&lDeaths: &c&l%deaths%"
-    - " "
-    - "&6&l💰 &f&lGeld: &6&l%money%$"
-    - "&b&l🧃 &f&lSaft: &b&l%saft%"
-    - "  "
-    - "&e&l🔑 &f&lKey in: &e&l%key_timer%"
-    - "   "
-    - "&d&l🏳 &f&lClan: &d&l%clan%"
-    - "    "
-    - "&7&l⏱ &f&lSpielzeit: &7&l%playtime%"
+    - "&a&l💲 &f&rGeld: &a%money%$"
+    - "&e&l🥤 &f&rSaft: &e%saft%"
+    - "&6&l🔰 &f&rKills: &6%kills%"
+    - "&c&l💀 &f&rDeaths: &c%deaths%"
+    - "&d&l🏹 &f&rClan: %clan%"
+    - "&b&l🔑 &f&rKey in: &b%key_timer%"
+    - "&2&l⌚ &f&rSpielzeit: &2%playtime%"
 
 # Format fuer die Geldanzeige UNTER dem Namen im Spiel (nicht in Tab!).
 # Das Geld steht zusaetzlich auch im Scoreboard selbst (siehe oben %money%).
 belowname:
-  money-format: "&6&l💰 %betrag%$"
+  money-format: "&a&l💲 %betrag%$"
 
-# Wie die Spielzeit (%playtime%) formatiert wird. Platzhalter: %days%, %hours%, %minutes%
 formats:
+  # Wie die Spielzeit (%playtime%) formatiert wird. Platzhalter: %days%, %hours%, %minutes%
   playtime: "&f%days%&7T &f%hours%&7h &f%minutes%&7m"
+
+  # Ab wann und womit grosse Zahlen (Geld, Saft) gekuerzt werden, z.B. 1000 -> "1K".
+  # "divisor" ist immer 1000 (Standard ueberall). Reihenfolge = Reihenfolge der
+  # Groessenordnungen: erster Eintrag = Tausender, zweiter = Millionen, usw.
+  # Du kannst hier Buchstaben aendern/hinzufuegen/entfernen, z.B. "Tsd" statt "K".
+  number-suffixes:
+    - "K"
+    - "M"
+    - "B"
+    - "T"
+  # Wie viele Nachkommastellen bei gekuerzten Zahlen angezeigt werden (z.B. 1 -> "1.5K")
+  number-decimal-places: 1
 
 # Rang/Tag-Definitionen. "prefix" wird VOR dem Spielernamen in Tab-Liste
 # und Nametag im Spiel angezeigt. "scoreboard-display" ist der Text
 # fuer %tag% im Scoreboard.
 ranks:
   OWNER:
-    prefix: "&4&l👑 Owner &r"
-    scoreboard-display: "&4&l👑 Owner"
+    prefix: "&4&l[Owner] &r"
+    scoreboard-display: "&4&l[Owner]"
   ADMIN:
-    prefix: "&c&l🛡 Admin &r"
-    scoreboard-display: "&c&l🛡 Admin"
+    prefix: "&c&l[Admin] &r"
+    scoreboard-display: "&c&l[Admin]"
   DEV:
-    prefix: "&5&l⚙ Dev &r"
-    scoreboard-display: "&5&l⚙ Dev"
+    prefix: "&5&l[Dev] &r"
+    scoreboard-display: "&5&l[Dev]"
   FAMOUS:
-    prefix: "&d&l✨ Famous &r"
-    scoreboard-display: "&d&l✨ Famous"
+    prefix: "&d&l[Famous] &r"
+    scoreboard-display: "&d&l[Famous]"
   MEDIA:
-    prefix: "&b&l🎥 Media &r"
-    scoreboard-display: "&b&l🎥 Media"
+    prefix: "&b&l[Media] &r"
+    scoreboard-display: "&b&l[Media]"
   PLAYER:
-    prefix: "&7"
-    scoreboard-display: "&7Spieler"
+    prefix: "&7[Spieler]"
+    scoreboard-display: "&7[Spieler]"
 
-no-clan-text: "&7???"
+no-clan-text: "&6&l???"
 
 messages:
   no-permission: "&c&l✖ &cNur Spieler mit dem Owner-Tag duerfen das!"
