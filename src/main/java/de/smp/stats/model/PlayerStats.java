@@ -24,6 +24,12 @@ public class PlayerStats {
     /** Unix-Millis, wann dieser Spieler zuletzt einen Keyall-Key bekommen hat. */
     private long lastKeyTimestamp = System.currentTimeMillis();
 
+    /** Spielzeit (in Sekunden), die bereits in fruehere Sessions "eingezahlt"/gespeichert wurde. */
+    private long storedPlaytimeSeconds = 0;
+
+    /** Unix-Millis, seit wann die AKTUELLE Session laeuft. Wird NICHT gespeichert. */
+    private transient long sessionStartMillis = System.currentTimeMillis();
+
     public PlayerStats(UUID uuid, String name) {
         this.uuid = uuid;
         this.name = name;
@@ -123,5 +129,34 @@ public class PlayerStats {
 
     public void setLastKeyTimestamp(long lastKeyTimestamp) {
         this.lastKeyTimestamp = lastKeyTimestamp;
+    }
+
+    /** Live-Spielzeit in Sekunden: gespeicherte Spielzeit + was seit Session-Start vergangen ist. */
+    public long getPlaytimeSeconds() {
+        return storedPlaytimeSeconds + elapsedSessionSeconds();
+    }
+
+    private long elapsedSessionSeconds() {
+        return Math.max(0, (System.currentTimeMillis() - sessionStartMillis) / 1000);
+    }
+
+    /**
+     * "Bucht" die seit dem letzten Commit vergangene Session-Zeit in den gespeicherten
+     * Wert ein und setzt den Session-Start neu. Wird vor jedem Speichern aufgerufen,
+     * damit nichts doppelt gezaehlt wird und beim Quit/Autosave nichts verloren geht.
+     */
+    public void commitPlaytime() {
+        storedPlaytimeSeconds += elapsedSessionSeconds();
+        sessionStartMillis = System.currentTimeMillis();
+    }
+
+    /** Nur zum Laden aus der YAML-Datei gedacht - setzt den Wert ohne Session-Zeit zu verrechnen. */
+    public void loadStoredPlaytimeSeconds(long seconds) {
+        this.storedPlaytimeSeconds = Math.max(0, seconds);
+    }
+
+    /** Der Wert, der tatsaechlich in die YAML-Datei geschrieben werden soll (nach commitPlaytime()). */
+    public long getStoredPlaytimeSeconds() {
+        return storedPlaytimeSeconds;
     }
 }

@@ -57,6 +57,7 @@ public class StatsManager {
             applyCounts(stats, yaml.getInt("kills", 0), yaml.getInt("deaths", 0), yaml.getInt("keys", 0));
             stats.setClanTag(yaml.getString("clan", ""));
             stats.setLastKeyTimestamp(yaml.getLong("last-key-timestamp", System.currentTimeMillis()));
+            stats.loadStoredPlaytimeSeconds(yaml.getLong("playtime-seconds", 0));
         }
 
         cache.put(uuid, stats);
@@ -82,6 +83,9 @@ public class StatsManager {
         if (stats == null) {
             return;
         }
+        // Bucht die seit dem letzten Speichern vergangene Session-Zeit ein, BEVOR gespeichert wird.
+        stats.commitPlaytime();
+
         YamlConfiguration yaml = new YamlConfiguration();
         yaml.set("name", stats.getName());
         yaml.set("rank", stats.getRank().name());
@@ -92,6 +96,7 @@ public class StatsManager {
         yaml.set("keys", stats.getKeys());
         yaml.set("clan", stats.getClanTag());
         yaml.set("last-key-timestamp", stats.getLastKeyTimestamp());
+        yaml.set("playtime-seconds", stats.getStoredPlaytimeSeconds());
         try {
             yaml.save(fileFor(stats.getUuid()));
         } catch (IOException e) {

@@ -15,8 +15,8 @@ import org.bukkit.scoreboard.ScoreboardManager;
 import org.bukkit.scoreboard.Team;
 import org.bukkit.scoreboard.Criteria;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -125,15 +125,17 @@ public class SmpScoreboard {
             }
         }
 
-        Map<String, String> lines = buildLines(stats);
+        List<String> lines = buildLines(stats);
         int score = lines.size();
         int index = 0;
-        for (Map.Entry<String, String> entry : lines.entrySet()) {
+        for (String line : lines) {
             // Jede Zeile bekommt einen eigenen, unsichtbaren Entry-Namen als technische ID.
             // Der sichtbare Text kommt ausschliesslich ueber customName() (Paper-Feature).
+            // Da die Entries ueber den Index eindeutig sind, duerfen mehrere Zeilen (z.B.
+            // mehrere Leerzeilen) problemlos denselben Text haben.
             String fakeEntry = LINE_ENTRY_PREFIX + index;
             Score s = sidebar.getScore(fakeEntry);
-            s.customName(Text.parse(entry.getValue()));
+            s.customName(Text.parse(line));
             s.numberFormat(NumberFormat.blank());
             s.setScore(score);
             score--;
@@ -141,22 +143,41 @@ public class SmpScoreboard {
         }
     }
 
-    private Map<String, String> buildLines(PlayerStats stats) {
-        Map<String, String> lines = new LinkedHashMap<>();
+    /**
+     * Liest die frei konfigurierbare Zeilenliste aus "scoreboard.lines" in der config.yml
+     * und ersetzt in JEDER Zeile alle bekannten Platzhalter. Reihenfolge, Text, Farben und
+     * sogar ob eine Zeile ueberhaupt existiert, ist dadurch komplett in der config.yml anpassbar.
+     */
+    private List<String> buildLines(PlayerStats stats) {
         String rankDisplay = plugin.getConfig().getString("ranks." + stats.getRank().name() + ".scoreboard-display", stats.getRank().name());
         String clan = stats.hasClan() ? stats.getClanTag() : plugin.getConfig().getString("no-clan-text", "&7???");
 
-        lines.put("tag", Text.replace(plugin.getConfig().getString("lines.tag"), "%tag%", rankDisplay));
-        lines.put("blank1", "");
-        lines.put("kills", Text.replace(plugin.getConfig().getString("lines.kills"), "%kills%", String.valueOf(stats.getKills())));
-        lines.put("deaths", Text.replace(plugin.getConfig().getString("lines.deaths"), "%deaths%", String.valueOf(stats.getDeaths())));
-        lines.put("blank2", " ");
-        lines.put("saft", Text.replace(plugin.getConfig().getString("lines.saft"), "%saft%", String.valueOf(stats.getSaft())));
-        lines.put("blank3", "  ");
-        lines.put("key", Text.replace(plugin.getConfig().getString("lines.key-timer"), "%key_timer%", formatKeyTimer(stats)));
-        lines.put("blank4", "   ");
-        lines.put("clan", Text.replace(plugin.getConfig().getString("lines.clan"), "%clan%", clan));
-        return lines;
+        List<String> result = new ArrayList<>();
+        for (String raw : plugin.getConfig().getStringList("scoreboard.lines")) {
+            String line = raw;
+            line = Text.replace(line, "%tag%", rankDisplay);
+            line = Text.replace(line, "%kills%", String.valueOf(stats.getKills()));
+            line = Text.replace(line, "%deaths%", String.valueOf(stats.getDeaths()));
+            line = Text.replace(line, "%money%", String.valueOf(stats.getMoney()));
+            line = Text.replace(line, "%saft%", String.valueOf(stats.getSaft()));
+            line = Text.replace(line, "%key_timer%", formatKeyTimer(stats));
+            line = Text.replace(line, "%clan%", clan);
+            line = Text.replace(line, "%playtime%", formatPlaytime(stats.getPlaytimeSeconds()));
+            result.add(line);
+        }
+        return result;
+    }
+
+    private String formatPlaytime(long totalSeconds) {
+        long days = totalSeconds / 86400;
+        long hours = (totalSeconds % 86400) / 3600;
+        long minutes = (totalSeconds % 3600) / 60;
+
+        String format = plugin.getConfig().getString("formats.playtime", "&f%days%&7T &f%hours%&7h &f%minutes%&7m");
+        format = Text.replace(format, "%days%", String.valueOf(days));
+        format = Text.replace(format, "%hours%", String.valueOf(hours));
+        format = Text.replace(format, "%minutes%", String.valueOf(minutes));
+        return format;
     }
 
     private String formatKeyTimer(PlayerStats stats) {

@@ -1,5 +1,8 @@
 # =========================================================
 #  SmpStats - Konfiguration
+#  Fast alles hier ist frei anpassbar: Texte, Farben, Emojis,
+#  Reihenfolge der Scoreboard-Zeilen - einfach editieren und
+#  im Spiel "/smpstats reload" ausfuehren.
 # =========================================================
 
 # Spieler (Name oder UUID), die beim allerersten Join automatisch
@@ -8,20 +11,61 @@
 # schon jemand /setrank ausfuehren musste. Danach kannst du diese
 # Liste wieder leeren, der Rang bleibt gespeichert.
 bootstrap-owners:
-  - "DeinSpielerName"
+  - "TTV_Bezahlt_Saft"
 
 # Wie oft (in Minuten) jeder Online-Spieler einen Key bekommt.
 keyall-interval-minutes: 30
 
-# Scoreboard-Titel (oben im Sidebar)
 scoreboard:
-  title: "&6&l⭐ MEIN SMP ⭐"
+  # Titel oben im Scoreboard (rechte Seite vom Bildschirm, vanilla Sidebar-Position)
+  title: "&6&l⭐ &a&lSaft &5&lSMP &6&l⭐"
   # Wie oft das Scoreboard neu berechnet wird (in Ticks, 20 = 1 Sekunde)
   update-interval-ticks: 20
 
-# Rang/Tag-Definitionen. Reihenfolge hier = Reihenfolge der Sortierung
-# in Tab-Liste (oben = ranghoechster). "prefix" wird VOR dem Spielernamen
-# in Tab-Liste und Nametag im Spiel angezeigt.
+  # ===================================================================
+  # Die komplette Zeilenliste des Scoreboards - IN DER REIHENFOLGE, in
+  # der sie hier stehen, werden sie von oben nach unten angezeigt.
+  # Du kannst Zeilen frei hinzufuegen, loeschen, umsortieren, umfaerben
+  # oder umbenennen. Eine leere Zeile ("") erzeugt eine Leerzeile.
+  #
+  # Verfuegbare Platzhalter:
+  #   %tag%        - der Rang/Tag des Spielers (siehe unten bei "ranks")
+  #   %kills%      - Kill-Anzahl
+  #   %deaths%     - Death-Anzahl
+  #   %money%      - Geld (wird JETZT ZUSAETZLICH auch hier im Scoreboard
+  #                  angezeigt, nicht mehr nur unter dem Namen)
+  #   %saft%       - Saft-Anzahl
+  #   %key_timer%  - Restzeit bis zum naechsten Keyall-Key (mm:ss)
+  #   %clan%       - Clan-Tag (oder "???", siehe "no-clan-text")
+  #   %playtime%   - Gesamte Spielzeit (Format unten bei "formats.playtime")
+  # ===================================================================
+  lines:
+    - "&f&l🏷 &7&lTag: %tag%"
+    - ""
+    - "&a&l⚔ &f&lKills: &a&l%kills%"
+    - "&c&l☠ &f&lDeaths: &c&l%deaths%"
+    - " "
+    - "&6&l💰 &f&lGeld: &6&l%money%$"
+    - "&b&l🧃 &f&lSaft: &b&l%saft%"
+    - "  "
+    - "&e&l🔑 &f&lKey in: &e&l%key_timer%"
+    - "   "
+    - "&d&l🏳 &f&lClan: &d&l%clan%"
+    - "    "
+    - "&7&l⏱ &f&lSpielzeit: &7&l%playtime%"
+
+# Format fuer die Geldanzeige UNTER dem Namen im Spiel (nicht in Tab!).
+# Das Geld steht zusaetzlich auch im Scoreboard selbst (siehe oben %money%).
+belowname:
+  money-format: "&6&l💰 %betrag%$"
+
+# Wie die Spielzeit (%playtime%) formatiert wird. Platzhalter: %days%, %hours%, %minutes%
+formats:
+  playtime: "&f%days%&7T &f%hours%&7h &f%minutes%&7m"
+
+# Rang/Tag-Definitionen. "prefix" wird VOR dem Spielernamen in Tab-Liste
+# und Nametag im Spiel angezeigt. "scoreboard-display" ist der Text
+# fuer %tag% im Scoreboard.
 ranks:
   OWNER:
     prefix: "&4&l👑 Owner &r"
@@ -41,20 +85,6 @@ ranks:
   PLAYER:
     prefix: "&7"
     scoreboard-display: "&7Spieler"
-
-# Format fuer die Geldanzeige UNTER dem Namen im Spiel (nicht in Tab!)
-belowname:
-  money-format: "&a&l💰 %betrag%$"
-
-# Texte fuer die Scoreboard-Zeilen. Platzhalter: %tag%, %kills%, %deaths%,
-# %saft%, %key_timer%, %clan%
-lines:
-  tag: "&f🏷 &7Tag: %tag%"
-  kills: "&f⚔ &7Kills: &a%kills%"
-  deaths: "&f☠ &7Deaths: &c%deaths%"
-  saft: "&f🧃 &7Saft: &b%saft%"
-  key-timer: "&f🔑 &7Naechster Key: &e%key_timer%"
-  clan: "&f🏳 &7Clan: &d%clan%"
 
 no-clan-text: "&7???"
 
