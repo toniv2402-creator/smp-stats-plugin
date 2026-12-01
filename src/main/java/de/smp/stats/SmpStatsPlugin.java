@@ -73,8 +73,13 @@ public class SmpStatsPlugin extends JavaPlugin {
         // Keyall-Pruefung laeuft jede Sekunde (20 Ticks), unabhaengig vom Scoreboard-Intervall
         new KeyallTask(this).runTaskTimer(this, 0L, 20L);
 
-        // Periodisches Autosave alle 5 Minuten, damit bei einem Crash nicht alles verloren geht
-        getServer().getScheduler().runTaskTimerAsynchronously(this, () -> statsManager.saveAll(), 6000L, 6000L);
+        // Periodisches Autosave alle 30 Sekunden. Wichtig fuer die Spielzeit (%playtime%):
+        // sie wird nur beim Speichern "fest eingebucht" (siehe PlayerStats#commitPlaytime()).
+        // Bei einem SAUBEREN Stop/Restart greift onDisable() und speichert sofort final.
+        // Bei einem HARTEN Absturz/Kill (z.B. durch den Hoster) greift onDisable() NICHT -
+        // dann geht hoechstens der kurze Zeitraum seit dem letzten Autosave verloren,
+        // statt der gesamten Spielzeit.
+        getServer().getScheduler().runTaskTimerAsynchronously(this, () -> statsManager.saveAll(), 600L, 600L);
     }
 
     public StatsManager getStatsManager() {
