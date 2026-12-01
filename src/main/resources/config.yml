@@ -42,14 +42,14 @@ scoreboard:
   #   %max_online% - Maximale Spieleranzahl des Servers (aus der server.properties)
   # ===================================================================
   lines:
-    - "&f&l👥 &f&rOnline: &f%online%"
-    - "&a💲 &f&rGeld: &a%money%$"
-    - "&e🥤 &f&rSaft: &e%saft%"
-    - "&6🔰 &f&rKills: &6%kills%"
-    - "&c💀 &f&rDeaths: &c%deaths%"
-    - "&d🏹 &f&rClan: %clan%"
-    - "&b🔑 &f&rKey in: &b%key_timer%"
-    - "&2⌚ &f&rSpielzeit: &2%playtime%"
+    - "  &f&l👥  &f&rOnline: &f%online%"
+    - "  &a💲  &f&rGeld: &a%money%$"
+    - "  &e🥤  &f&rSaft: &e%saft%"
+    - "  &6🔰  &f&rKills: &6%kills%"
+    - "  &c💀  &f&rDeaths: &c%deaths%"
+    - "  &d🏹  &f&rClan: %clan%"
+    - "  &b🔑  &f&rKey in: &b%key_timer%"
+    - "  &2⌚  &f&rSpielzeit: &2%playtime%"
 
 # Format fuer die Geldanzeige UNTER dem Namen im Spiel (nicht in Tab!).
 # Das Geld steht zusaetzlich auch im Scoreboard selbst (siehe oben %money%).
