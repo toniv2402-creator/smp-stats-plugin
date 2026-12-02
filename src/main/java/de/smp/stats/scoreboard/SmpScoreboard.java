@@ -47,7 +47,7 @@ public class SmpScoreboard {
         Scoreboard board = manager.getNewScoreboard();
 
         Objective sidebar = board.registerNewObjective(SIDEBAR_OBJECTIVE, Criteria.DUMMY,
-                Text.parse(plugin.getConfig().getString("scoreboard.title", "&6&lSMP")));
+                Text.parseWithIcons(plugin.getConfig().getString("scoreboard.title", "&6&lSMP")));
         sidebar.setDisplaySlot(DisplaySlot.SIDEBAR);
 
         Objective belowName = board.registerNewObjective(BELOWNAME_OBJECTIVE, Criteria.DUMMY,
@@ -136,7 +136,7 @@ public class SmpScoreboard {
             // mehrere Leerzeilen) problemlos denselben Text haben.
             String fakeEntry = LINE_ENTRY_PREFIX + index;
             Score s = sidebar.getScore(fakeEntry);
-            s.customName(Text.parse(line));
+            s.customName(Text.parseWithIcons(line));
             s.numberFormat(NumberFormat.blank());
             s.setScore(score);
             score--;
@@ -197,12 +197,12 @@ public class SmpScoreboard {
         if (belowName == null) {
             return;
         }
-        String format = plugin.getConfig().getString("belowname.money-format", "&a💰 %betrag%$");
+        String format = plugin.getConfig().getString("belowname.money-format", "&a&l %betrag%$");
         String text = Text.replace(format, "%betrag%", NumberFormatter.format(stats.getMoney(), plugin.getConfig()));
 
         Score score = belowName.getScore(stats.getName());
         score.setScore((int) Math.min(Integer.MAX_VALUE, stats.getMoney()));
-        score.numberFormat(NumberFormat.fixed(Text.parse(text)));
+        score.numberFormat(NumberFormat.fixed(Text.parseWithIcons(text)));
     }
 
     public void remove(Player player) {

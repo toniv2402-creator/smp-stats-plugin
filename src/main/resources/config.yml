@@ -17,8 +17,11 @@ bootstrap-owners:
 keyall-interval-minutes: 30
 
 scoreboard:
-  # Titel oben im Scoreboard (rechte Seite vom Bildschirm, vanilla Sidebar-Position)
-  title: ""
+  # Titel oben im Scoreboard (rechte Seite vom Bildschirm, vanilla Sidebar-Position).
+  # Hier steht das grosse Hintergrund-Icon (siehe Resourcepack), das sich wie ein
+  # Hintergrundbild hinter die folgenden Zeilen legt. NICHT loeschen, sonst fehlt
+  # der Hintergrund! Wenn du den Hintergrund NICHT willst: einfach title: "" setzen.
+  title: ""
   # Wie oft das Scoreboard neu berechnet wird (in Ticks, 20 = 1 Sekunde)
   update-interval-ticks: 20
 
@@ -40,24 +43,32 @@ scoreboard:
   #   %playtime%   - Gesamte Spielzeit (Format unten bei "formats.playtime")
   #   %online%     - Wie viele Spieler gerade online sind
   #   %max_online% - Maximale Spieleranzahl des Servers (aus der server.properties)
+  #
+  # Die kleinen Icon-Zeichen in den Zeilen unten (nicht sichtbar im Texteditor,
+  # werden als Leerzeichen angezeigt) kommen aus dem Resourcepack. Das sind die
+  # Private-Use-Area Zeichen, falls du mal eins verschieben/entfernen willst:
+  #   Geld=  Saft=  Kills=  Deaths=
+  #   Clan=  Key=   Spielzeit=  Online=
+  # Ohne das Resourcepack sehen Spieler an der Stelle nur eine Luecke/Box -
+  # das Resourcepack MUSS also aktiv sein, damit die Icons angezeigt werden.
   # ===================================================================
   lines:
-    - "  &a💲  &f&rGeld: &a%money%$"
-    - "  &e🥤  &f&rSaft: &e%saft%"
-    - "  &6🔰  &f&rKills: &6%kills%"
-    - "  &c💀  &f&rDeaths: &c%deaths%"
-    - "  &d🏹  &f&rClan: %clan%"
-    - "  &b🔑  &f&rKey in: &b%key_timer%"
-    - "  &2⌚  &f&rSpielzeit: &2%playtime%"
+    - "  &a  &f&rGeld: &a%money%$"
+    - "  &e  &f&rSaft: &e%saft%"
+    - "  &6  &f&rKills: &6%kills%"
+    - "  &c  &f&rDeaths: &c%deaths%"
+    - "  &d  &f&rClan: %clan%"
+    - "  &b  &f&rKey in: &b%key_timer%"
+    - "  &2  &f&rSpielzeit: &2%playtime%"
     - " "
     - " "
     - "&l&eSaft &l&dSMP"
-    - "  &6&l👥  &f&rOnline: &f%online%"
+    - "  &6&l  &f&rOnline: &f%online%"
 
 # Format fuer die Geldanzeige UNTER dem Namen im Spiel (nicht in Tab!).
 # Das Geld steht zusaetzlich auch im Scoreboard selbst (siehe oben %money%).
 belowname:
-  money-format: "&a&l💲 %betrag%$"
+  money-format: "&a&l %betrag%$"
 
 formats:
   # Wie die Spielzeit (%playtime%) formatiert wird. Platzhalter: %days%, %hours%, %minutes%
@@ -114,5 +125,5 @@ messages:
   rank-set: "&a&l✔ &a%spieler% hat jetzt den Tag &f%rang%&a."
   clan-set: "&a&l✔ &a%spieler% ist jetzt im Clan &f%clan%&a."
   clan-cleared: "&a&l✔ &a%spieler% hat keinen Clan mehr."
-  keyall-broadcast: "&e&l🔑 &eJeder Online-Spieler hat einen Key erhalten!"
+  keyall-broadcast: "&e&l &eJeder Online-Spieler hat einen Key erhalten!"
   reloaded: "&a&l✔ &aconfig.yml wurde neu geladen."
