@@ -53,17 +53,17 @@ scoreboard:
   # das Resourcepack MUSS also aktiv sein, damit die Icons angezeigt werden.
   # ===================================================================
   lines:
-    - "  &a  &f&rGeld: &a%money%$"
-    - "  &e  &f&rSaft: &e%saft%"
-    - "  &6  &f&rKills: &6%kills%"
+    - "  &a&l  &a&lGeld: &a%money%$"
+    - "  &e&l  &e&lSaft: &e%saft%"
+    - "  &6&l  &6&lKills: &6%kills%"
     - "  &c  &f&rDeaths: &c%deaths%"
-    - "  &d  &f&rClan: %clan%"
-    - "  &b  &f&rKey in: &b%key_timer%"
-    - "  &2  &f&rSpielzeit: &2%playtime%"
+    - "  &d&l  &d&lClan: %clan%"
+    - "  &b&l  &b&lKey in: &b%key_timer%"
+    - "  &2&l  &2&lSpielzeit: &2%playtime%"
     - " "
     - " "
     - "&l&eSaft &l&dSMP"
-    - "  &6&l  &f&rOnline: &f%online%"
+    - "  &6&l  &6&lOnline: &6%online%"
 
 # Format fuer die Geldanzeige UNTER dem Namen im Spiel (nicht in Tab!).
 # Das Geld steht zusaetzlich auch im Scoreboard selbst (siehe oben %money%).
